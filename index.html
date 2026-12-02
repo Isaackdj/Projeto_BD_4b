@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copa ETEC – Inscreva-se</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grama:#0f4d2e; --grama-clara:#125a35; --grama-esc:#0a3520;
+    --giz:#f6f7f2; --tinta:#16251c; --cartao:#f2c230;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{
+    font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+    color:var(--giz); overflow-x:hidden;
+    display:grid; place-items:center; text-align:center;
+    /* faixas do gramado */
+    background:repeating-linear-gradient(90deg,var(--grama) 0 90px,var(--grama-clara) 90px 180px);
+    position:relative;
+  }
+  /* escurece as bordas para dar foco ao centro */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 35%, rgba(10,53,32,.75) 100%);
+  }
+  /* linhas do campo */
+  .campo{position:fixed; inset:0; pointer-events:none}
+  .campo i{position:absolute; border:4px solid rgba(246,247,242,.28)}
+  .meio{left:50%; top:0; bottom:0; width:0; border-width:0 0 0 4px !important; transform:translateX(-2px)}
+  .circulo{left:50%; top:50%; width:min(78vmin,560px); height:min(78vmin,560px); border-radius:50%; transform:translate(-50%,-50%)}
+  .area-e{left:-4px; top:50%; width:min(20vw,200px); height:min(46vh,340px); transform:translateY(-50%)}
+  .area-d{right:-4px; top:50%; width:min(20vw,200px); height:min(46vh,340px); transform:translateY(-50%)}
+
+  main{position:relative; z-index:1; padding:24px 20px; max-width:900px}
+  h1{
+    margin:0 0 40px; font-weight:700; line-height:.9; letter-spacing:.01em;
+    font-size:clamp(3.2rem,13vw,8.5rem);
+    text-shadow:0 4px 0 rgba(10,53,32,.55);
+  }
+  h1 span{display:block}
+
+  .botao{
+    display:inline-block; text-decoration:none; font:inherit; font-weight:700;
+    font-size:clamp(1.8rem,6vw,2.6rem); letter-spacing:.04em;
+    padding:16px 56px 14px; border-radius:8px;
+    background:var(--cartao); color:var(--tinta);
+    box-shadow:0 6px 0 #b98f0d, 0 14px 28px rgba(0,0,0,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+    animation:pulso 2.2s ease-out infinite;
+  }
+  .botao:hover{transform:translateY(-3px); box-shadow:0 9px 0 #b98f0d, 0 18px 32px rgba(0,0,0,.35)}
+  .botao:active{transform:translateY(4px); box-shadow:0 2px 0 #b98f0d, 0 6px 12px rgba(0,0,0,.35)}
+  .botao:focus-visible{outline:4px solid var(--giz); outline-offset:4px}
+
+  @keyframes pulso{
+    0%{outline:0 solid rgba(242,194,48,.55); outline-offset:0}
+    70%,100%{outline:18px solid rgba(242,194,48,0); outline-offset:6px}
+  }
+  @media (prefers-reduced-motion:reduce){ .botao{animation:none; transition:none} }
+</style>
+</head>
+<body>
+
+<div class="campo" aria-hidden="true">
+  <i class="meio"></i><i class="circulo"></i><i class="area-e"></i><i class="area-d"></i>
+</div>
+
+<main>
+  <h1><span>INSCREVA-SE</span><span>PARA COPA ETEC</span></h1>
+  <a class="botao" href="inscricao-copa-etec.html">INSCREVA-SE</a>
+</main>
+
+</body>
+</html>

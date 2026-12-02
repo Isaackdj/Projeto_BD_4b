@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscrição de equipe – Copa ETEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grama:#0f4d2e; --grama-esc:#0a3520; --giz:#f6f7f2; --linha:#cfd8c9;
+    --tinta:#16251c; --suave:#566559; --cartao:#f2c230; --erro:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:"Barlow",system-ui,sans-serif; color:var(--tinta);
+    background:var(--grama-esc); line-height:1.5;
+  }
+  .topo{
+    position:relative; overflow:hidden; background:var(--grama);
+    padding:48px 20px 72px; color:var(--giz);
+  }
+  .topo::before{ /* círculo central do campo */
+    content:""; position:absolute; right:-90px; top:-70px; width:300px; height:300px;
+    border:4px solid rgba(246,247,242,.22); border-radius:50%;
+  }
+  .topo::after{ /* linha do meio-campo */
+    content:""; position:absolute; right:60px; top:0; bottom:0; width:4px;
+    background:rgba(246,247,242,.22);
+  }
+  .topo-in{max-width:680px; margin:0 auto; position:relative; z-index:1}
+  h1{
+    font-family:"Barlow Condensed",Impact,sans-serif; font-weight:700;
+    font-size:clamp(2.6rem,9vw,4.2rem); line-height:.95; margin:0 0 12px;
+  }
+  .topo p{margin:0; max-width:36ch; color:#d9e4d6; font-size:1.05rem}
+
+  main{max-width:680px; margin:-40px auto 40px; padding:0 16px; position:relative; z-index:2}
+  form{
+    background:var(--giz); border-radius:10px; padding:28px 24px 24px;
+    box-shadow:0 12px 32px rgba(0,0,0,.28);
+  }
+  .campo{margin-bottom:20px}
+  .linha{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  label,.rotulo{display:block; font-weight:600; margin-bottom:6px}
+  .dica{font-weight:400; color:var(--suave); font-size:.9rem}
+  input{
+    width:100%; font:inherit; color:inherit; padding:11px 12px;
+    background:#fff; border:2px solid var(--linha); border-radius:6px;
+  }
+  input:focus-visible,button:focus-visible{outline:3px solid var(--cartao); outline-offset:1px; border-color:var(--grama)}
+  input[readonly]{background:#eef2e9; color:var(--suave)}
+  .invalido input{border-color:var(--erro)}
+  .erro{display:none; color:var(--erro); font-size:.9rem; margin-top:4px}
+  .invalido .erro{display:block}
+
+  fieldset{border:0; margin:0 0 20px; padding:0}
+  legend{font-weight:600; padding:0; margin-bottom:10px}
+  #jogadores{display:grid; gap:10px}
+  .jogador{display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start}
+  .camisa{
+    height:44px; display:grid; place-items:center; border-radius:6px;
+    background:var(--grama); color:var(--giz); font-family:"Barlow Condensed",sans-serif;
+    font-weight:700; font-size:1.2rem;
+  }
+  .jogador.capitao .camisa{background:var(--cartao); color:var(--tinta)}
+  .tag{font-size:.8rem; font-weight:600; color:var(--suave); margin-top:3px}
+
+  button{
+    width:100%; font:inherit; font-weight:700; font-size:1.1rem; cursor:pointer;
+    padding:14px; border:0; border-radius:6px; background:var(--cartao); color:var(--tinta);
+  }
+  button:hover{background:#e6b61f}
+  @media (max-width:520px){ .linha{grid-template-columns:1fr} form{padding:22px 16px} }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo-in">
+    <h1>Copa ETEC</h1>
+    <p>Inscreva sua equipe de futebol preenchendo os dados abaixo.</p>
+  </div>
+</header>
+
+<main>
+  <form id="form" method="post" action="salvar_inscricao.php" novalidate>
+    <div class="campo">
+      <label for="equipe">Nome da equipe</label>
+      <input id="equipe" name="equipe" type="text" autocomplete="off" maxlength="40">
+      <div class="erro">Informe o nome da equipe.</div>
+    </div>
+
+    <div class="campo">
+      <label for="capitao">Nome do capitão</label>
+      <input id="capitao" name="capitao" type="text" autocomplete="off" maxlength="60">
+      <div class="erro">Informe o nome do capitão.</div>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="turma">Turma que a equipe representa</label>
+        <input id="turma" name="turma" type="text" placeholder="Ex.: 1° A, Ensino Médio" autocomplete="off" maxlength="40">
+        <div class="erro">Informe a turma.</div>
+      </div>
+      <div class="campo">
+        <label for="qtd">Número de jogadores <span class="dica">(5 a 22)</span></label>
+        <input id="qtd" name="qtd" type="number" inputmode="numeric" min="5" max="22" value="5">
+        <div class="erro">Informe um número entre 5 e 22.</div>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Nome dos jogadores</legend>
+      <div id="jogadores"></div>
+    </fieldset>
+
+    <button type="submit">Enviar formulário</button>
+  </form>
+</main>
+
+<script>
+  const MIN = 5, MAX = 22;
+
+  const form = document.getElementById("form");
+  const capitao = document.getElementById("capitao");
+  const qtd = document.getElementById("qtd");
+  const lista = document.getElementById("jogadores");
+
+  function montarJogadores() {
+    let n = parseInt(qtd.value, 10);
+    if (isNaN(n)) n = MIN;
+    n = Math.max(MIN, Math.min(MAX, n));
+
+    // guarda o que já foi digitado (do jogador 2 em diante)
+    const atuais = [...lista.querySelectorAll("input")].map(i => i.value);
+    lista.innerHTML = "";
+
+    for (let i = 0; i < n; i++) {
+      const div = document.createElement("div");
+      div.className = "jogador campo" + (i === 0 ? " capitao" : "");
+      const eCap = i === 0;
+      div.innerHTML =
+        '<div class="camisa">' + (i + 1) + '</div>' +
+        '<div><input type="text" name="jogadores[]" maxlength="60" autocomplete="off"' +
+        ' aria-label="Jogador ' + (i + 1) + (eCap ? " (capitão)" : "") + '"' +
+        (eCap ? ' readonly' : '') + '>' +
+        (eCap ? '<div class="tag">Capitão (preenchido automaticamente)</div>' : '') +
+        '<div class="erro">Informe o nome do jogador ' + (i + 1) + '.</div></div>';
+      const input = div.querySelector("input");
+      input.value = eCap ? capitao.value : (atuais[i] || "");
+      lista.appendChild(div);
+    }
+  }
+
+  capitao.addEventListener("input", () => {
+    const primeiro = lista.querySelector("input");
+    if (primeiro) primeiro.value = capitao.value;
+  });
+  qtd.addEventListener("change", () => {
+    qtd.value = Math.max(MIN, Math.min(MAX, parseInt(qtd.value, 10) || MIN));
+    montarJogadores();
+  });
+
+  function validar() {
+    let ok = true;
+    form.querySelectorAll(".campo").forEach(c => c.classList.remove("invalido"));
+    form.querySelectorAll("input").forEach(input => {
+      const campo = input.closest(".campo");
+      let vazio = !input.value.trim();
+      if (input === qtd) {
+        const n = parseInt(input.value, 10);
+        vazio = isNaN(n) || n < MIN || n > MAX;
+      }
+      if (vazio) { campo.classList.add("invalido"); ok = false; }
+    });
+    if (!ok) form.querySelector(".invalido input").focus();
+    return ok;
+  }
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validar()) return;
+
+    form.submit(); // envia para salvar_inscricao.php, que grava no MySQL
+  });
+
+  montarJogadores();
+
+  // mostra o erro devolvido pelo servidor (ex.: nome repetido, vagas esgotadas)
+  const erro = new URLSearchParams(location.search).get("erro");
+  if (erro) alert(erro);
+</script>
+</body>
+</html>
